@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log Persuratan 2027 - SD Negeri 2 Langon</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Styling cetak khusus untuk Surat Undangan resmi */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-area, #print-area * {
+        visibility: visible;
+      }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+    /* Custom scrollbar halus */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- Toast Notification Container (Pengganti alert) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none no-print"></div>
+
+  <!-- Layout Utama -->
+  <div class="min-h-screen flex flex-col md:flex-row">
+
+    <!-- Sidebar Desktop -->
+    <aside class="hidden md:flex md:flex-col md:w-64 bg-brand-900 text-white fixed inset-y-0 left-0 z-30 no-print">
+      <div class="p-5 border-b border-indigo-800/70">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-indigo-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-bold text-sm leading-tight">Log Persuratan 2027</h1>
+            <p class="text-xs text-indigo-200">SD Negeri 2 Langon</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-4 space-y-1.5">
+        <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition bg-white/15 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Dashboard
+        </button>
+        <button data-tab="masuk" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition text-indigo-200 hover:bg-white/10 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+          </svg>
+          Surat Masuk
+        </button>
+        <button data-tab="keluar" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition text-indigo-200 hover:bg-white/10 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+          </svg>
+          Surat Keluar
+        </button>
+        <button data-tab="kode" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition text-indigo-200 hover:bg-white/10 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+          </svg>
+          Kode Surat
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-indigo-800/70 space-y-2">
+        <button onclick="exportAllCSV()" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Ekspor CSV (Sheets)
+        </button>
+        <button onclick="confirmResetModal(true)" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/10 hover:bg-rose-600/80 text-indigo-100 hover:text-white text-xs font-medium transition">
+          Reset Data Uji Coba
+        </button>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <div class="flex-1 md:pl-64 flex flex-col min-h-screen pb-20 md:pb-8">
+
+      <!-- Header Mobile & Topbar -->
+      <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-slate-200 px-4 sm:px-6 py-3.5 flex items-center justify-between no-print">
+        <div class="flex items-center gap-3 md:hidden">
+          <div class="w-9 h-9 rounded-xl bg-brand-900 text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-bold text-sm text-slate-900 leading-tight">Log Persuratan 2027</h1>
+            <p class="text-[11px] text-slate-500">SD Negeri 2 Langon</p>
+          </div>
+        </div>
+        <div class="hidden md:block">
+          <h2 id="page-title" class="text-lg font-bold text-slate-900">Dashboard Persuratan</h2>
+          <p class="text-xs text-slate-500">Tahun Pelajaran / Kalender 2027 • Kec. Tahunan, Kab. Jepara</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportAllCSV()" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold shadow-sm active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            CSV
+          </button>
+          <button onclick="confirmResetModal(true)" class="md:hidden inline-flex items-center px-2.5 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-medium active:scale-95 transition" title="Reset Data">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6 no-print">
+
+        <!-- ================= TAB 1: DASHBOARD ================= -->
+        <section id="tab-dashboard" class="tab-panel space-y-6">
+          <!-- Kartu Ringkasan -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+              <p class="text-xs font-medium text-slate-500">Total Surat Masuk</p>
+              <p id="stat-sm-total" class="text-2xl sm:text-3xl font-extrabold text-brand-900 mt-1">0</p>
+              <p class="text-[11px] text-slate-400 mt-1">Agenda 2027</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-rose-100 shadow-sm">
+              <p class="text-xs font-medium text-rose-600">Belum Selesai</p>
+              <p id="stat-sm-belum" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">0</p>
+              <p class="text-[11px] text-slate-400 mt-1">Perlu tindak lanjut</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-emerald-100 shadow-sm">
+              <p class="text-xs font-medium text-emerald-700">SM Selesai</p>
+              <p id="stat-sm-selesai" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+              <p class="text-[11px] text-slate-400 mt-1">Sudah diproses</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-indigo-100 shadow-sm">
+              <p class="text-xs font-medium text-brand-700">Total Surat Keluar</p>
+              <p id="stat-sk-total" class="text-2xl sm:text-3xl font-extrabold text-brand-700 mt-1">0</p>
+              <p class="text-[11px] text-slate-400 mt-1">Seluruh kode</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-amber-100 shadow-sm col-span-2 sm:col-span-1">
+              <p class="text-xs font-medium text-amber-700">SK Draft</p>
+              <p id="stat-sk-draft" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
+              <p class="text-[11px] text-slate-400 mt-1">Belum terkirim</p>
+            </div>
+          </div>
+
+          <!-- Grid Rekap -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Rekap per Kode Klasifikasi -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base">Rekap per Kode Klasifikasi</h3>
+                  <p class="text-xs text-slate-500">Jumlah surat masuk & keluar berdasarkan kode</p>
+                </div>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                    <tr>
+                      <th class="px-4 py-3 font-semibold">Kode</th>
+                      <th class="px-4 py-3 font-semibold">Uraian</th>
+                      <th class="px-3 py-3 font-semibold text-center">Masuk</th>
+                      <th class="px-3 py-3 font-semibold text-center">Keluar</th>
+                      <th class="px-4 py-3 font-semibold text-center">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rekap-kode-body" class="divide-y divide-slate-100"></tbody>
+                  <tfoot id="rekap-kode-foot" class="bg-brand-50 font-bold text-brand-900 border-t border-indigo-100"></tfoot>
+                </table>
+              </div>
+            </div>
+
+            <!-- Rekap per Bulan (Grafik Batang Sederhana + Tabel) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="px-5 py-4 border-b border-slate-100">
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base">Rekap per Bulan (2027)</h3>
+                <p class="text-xs text-slate-500">Perbandingan volume Surat Masuk & Keluar</p>
+              </div>
+              <div class="p-4 space-y-2.5" id="rekap-bulan-chart"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 2: SURAT MASUK ================= -->
+        <section id="tab-masuk" class="tab-panel hidden space-y-6">
+          <!-- Form Tambah Surat Masuk -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">Catat Surat Masuk Baru</h3>
+                <p class="text-xs text-slate-500">Nomor Agenda (`SM-###/2027`) & Tanggal Indonesia dibuat otomatis</p>
+              </div>
+            </div>
+            <form id="form-masuk" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Terima *</label>
+                <input type="date" id="sm-tgl-terima" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Asal Surat *</label>
+                <input type="text" id="sm-asal" required placeholder="Contoh: Dinas Pendidikan Kab. Jepara" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">No. Surat Asli (Teks)</label>
+                <input type="text" id="sm-no-asli" placeholder="Contoh: 005/123/Disdikpora/2027" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Surat Asli</label>
+                <input type="date" id="sm-tgl-asli" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Kode Klasifikasi *</label>
+                <select id="sm-kode" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Status *</label>
+                <select id="sm-status" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none">
+                  <option value="Belum Diproses">Belum Diproses</option>
+                  <option value="Proses">Proses</option>
+                  <option value="Selesai">Selesai</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2 lg:col-span-3">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Perihal *</label>
+                <input type="text" id="sm-perihal" required placeholder="Ringkasan isi surat masuk..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Disposisi / Tindak Lanjut</label>
+                <input type="text" id="sm-disposisi" placeholder="Contoh: Diteruskan ke Guru Kelas / Arsipkan" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Link Arsip Google Drive</label>
+                <input type="url" id="sm-link" placeholder="https://drive.google.com/..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none" />
+              </div>
+              <div class="sm:col-span-2 lg:col-span-3 flex justify-end pt-1">
+                <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-sm transition active:scale-95">
+                  + Simpan Surat Masuk
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Filter & Daftar Surat Masuk -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Riwayat Surat Masuk</h3>
+              <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                <input type="text" id="search-masuk" placeholder="Cari asal, perihal, nomor..." class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-brand-600" />
+                <select id="filter-masuk-status" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white outline-none focus:ring-2 focus:ring-brand-600">
+                  <option value="">Semua Status</option>
+                  <option value="Belum Diproses">Belum Diproses</option>
+                  <option value="Proses">Proses</option>
+                  <option value="Selesai">Selesai</option>
+                </select>
+              </div>
+            </div>
+            <div id="list-masuk" class="divide-y divide-slate-100"></div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 3: SURAT KELUAR ================= -->
+        <section id="tab-keluar" class="tab-panel hidden space-y-6">
+          <!-- Form Tambah Surat Keluar -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+            <div class="mb-4">
+              <h3 class="font-bold text-slate-900 text-base">Catat Surat Keluar Baru</h3>
+              <p class="text-xs text-slate-500">Nomor Surat otomatis berurutan per kode (`Kode/001/2027`). Pilih kode `005` untuk fitur cetak Undangan.</p>
+            </div>
+            <form id="form-keluar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Surat *</label>
+                <input type="date" id="sk-tgl" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Kode Klasifikasi *</label>
+                <select id="sk-kode" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Status *</label>
+                <select id="sk-status" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none">
+                  <option value="Draft">Draft</option>
+                  <option value="Terkirim">Terkirim</option>
+                  <option value="Arsip">Arsip</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Tujuan Surat *</label>
+                <input type="text" id="sk-tujuan" required placeholder="Contoh: Orang Tua / Wali Murid Kelas VI" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Penandatangan</label>
+                <input type="text" id="sk-ttd" value="Kepala SD Negeri 2 Langon" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Perihal *</label>
+                <input type="text" id="sk-perihal" required placeholder="Contoh: Undangan Rapat Komite Sekolah" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Link Arsip Google Drive</label>
+                <input type="url" id="sk-link" placeholder="https://drive.google.com/..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-brand-600 focus:border-brand-600 outline-none" />
+              </div>
+              <div class="sm:col-span-2 lg:col-span-3 flex justify-end pt-1">
+                <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-sm transition active:scale-95">
+                  + Simpan Surat Keluar
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Filter & Daftar Surat Keluar -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Riwayat Surat Keluar</h3>
+              <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                <input type="text" id="search-keluar" placeholder="Cari nomor, tujuan, perihal..." class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-brand-600" />
+                <select id="filter-keluar-status" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white outline-none focus:ring-2 focus:ring-brand-600">
+                  <option value="">Semua Status</option>
+                  <option value="Draft">Draft</option>
+                  <option value="Terkirim">Terkirim</option>
+                  <option value="Arsip">Arsip</option>
+                </select>
+              </div>
+            </div>
+            <div id="list-keluar" class="divide-y divide-slate-100"></div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 4: KODE SURAT ================= -->
+        <section id="tab-kode" class="tab-panel hidden space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+            <h3 class="font-bold text-slate-900 text-base mb-1">Tambah Kode Klasifikasi Baru</h3>
+            <p class="text-xs text-slate-500 mb-4">Kode disimpan sebagai teks murni sehingga angka nol di depan (contoh: `005`, `045`, `094`) tidak akan hilang.</p>
+            <form id="form-kode" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input type="text" id="kode-input" required placeholder="Kode (mis. 094)" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-600" />
+              <input type="text" id="kode-kelompok" required placeholder="Kelompok (mis. Perjalanan)" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-600" />
+              <input type="text" id="kode-uraian" required placeholder="Uraian Klasifikasi" class="rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-600" />
+              <button type="submit" class="rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold px-4 py-2.5 transition active:scale-95">
+                + Tambah Kode
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100">
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">Master Kode Klasifikasi Surat</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <tr>
+                    <th class="px-4 py-3 font-semibold w-28">Kode</th>
+                    <th class="px-4 py-3 font-semibold">Kelompok</th>
+                    <th class="px-4 py-3 font-semibold">Uraian Klasifikasi</th>
+                  </tr>
+                </thead>
+                <tbody id="table-kode-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Bar Mobile -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 flex justify-around py-2 px-1 no-print">
+    <button data-tab="dashboard" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-brand-700 font-semibold text-[11px]">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+      </svg>
+      Dashboard
+    </button>
+    <button data-tab="masuk" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-500 font-medium text-[11px]">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+      </svg>
+      Masuk
+    </button>
+    <button data-tab="keluar" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-500 font-medium text-[11px]">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+      </svg>
+      Keluar
+    </button>
+    <button data-tab="kode" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-500 font-medium text-[11px]">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+      </svg>
+      Kode
+    </button>
+  </nav>
+
+  <!-- Modal Konfirmasi Reset Data -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
+      <h3 class="font-bold text-slate-900 text-base">Reset Data Uji Coba?</h3>
+      <p class="text-sm text-slate-600 mt-2">Semua perubahan lokal akan dikembalikan ke data awal (1 contoh Surat Masuk, 1 contoh Surat Keluar kode 005, dan 13 master Kode Surat).</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="confirmResetModal(false)" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
+        <button onclick="resetData()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pratinjau Cetak Surat Undangan -->
+  <div id="print-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 py-3.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between no-print">
+        <h3 class="font-bold text-slate-800 text-sm">Pratinjau Cetak Surat Undangan (Kode 005)</h3>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-4 py-1.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition">Cetak / Simpan PDF</button>
+          <button onclick="closePrintModal()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-600 text-xs font-medium hover:bg-slate-50">Tutup</button>
+        </div>
+      </div>
+
+      <!-- Area Dokumen yang Dicetak -->
+      <div id="print-area" class="p-6 sm:p-10 text-slate-900 font-serif text-sm leading-relaxed">
+        <!-- Kop Surat Resmi -->
+        <div class="text-center border-b-4 border-double border-slate-900 pb-3 mb-5">
+          <p class="text-sm sm:text-base font-bold tracking-wide uppercase">PEMERINTAH KABUPATEN JEPARA</p>
+          <p class="text-sm sm:text-base font-bold tracking-wide uppercase">DINAS PENDIDIKAN, PEMUDA, DAN OLAHRAGA</p>
+          <p class="text-lg sm:text-xl font-extrabold uppercase mt-0.5">SD NEGERI 2 LANGON</p>
+          <p class="text-xs sm:text-[13px] mt-0.5">Jalan Raya Langon RT 08 RW 03, Kec. Tahunan, Kab. Jepara, Jawa Tengah 59427</p>
+          <p class="text-xs">Pos-el: sdn2langon.jepara@gmail.com | Laman: sdn2langon.sch.id</p>
+        </div>
+
+        <!-- Kepala Surat -->
+        <div class="flex justify-between items-start gap-4 mb-6 text-xs sm:text-sm">
+          <table class="border-collapse">
+            <tr><td class="pr-2 font-semibold">Nomor</td><td class="pr-2">:</td><td id="pr-nomor">-</td></tr>
+            <tr><td class="pr-2 font-semibold">Sifat</td><td class="pr-2">:</td><td>Biasa / Penting</td></tr>
+            <tr><td class="pr-2 font-semibold">Lampiran</td><td class="pr-2">:</td><td>-</td></tr>
+            <tr><td class="pr-2 font-semibold align-top">Hal</td><td class="pr-2 align-top">:</td><td id="pr-hal" class="font-semibold">-</td></tr>
+          </table>
+          <div class="text-right shrink-0">
+            Jepara, <span id="pr-tanggal">-</span>
+          </div>
+        </div>
+
+        <!-- Tujuan -->
+        <div class="mb-5">
+          <p>Yth. Bapak/Ibu/Saudara <strong id="pr-tujuan">-</strong></p>
+          <p>di Tempat</p>
+        </div>
+
+        <!-- Isi Surat -->
+        <p class="mb-3">Dengan hormat,</p>
+        <p class="mb-4 text-justify">
+          Sehubungan dengan akan dilaksanakannya kegiatan <strong id="pr-kegiatan">-</strong> di SD Negeri 2 Langon, kami mengharap kehadiran Bapak/Ibu/Saudara pada:
+        </p>
+
+        <table class="ml-4 mb-4 border-collapse text-xs sm:text-sm">
+          <tr><td class="pr-4 py-0.5 font-semibold w-32">Hari, Tanggal</td><td class="pr-2">:</td><td>[Isi Hari, Tanggal Kegiatan]</td></tr>
+          <tr><td class="pr-4 py-0.5 font-semibold">Waktu</td><td class="pr-2">:</td><td>[08.00] WIB s.d. selesai</td></tr>
+          <tr><td class="pr-4 py-0.5 font-semibold">Tempat</td><td class="pr-2">:</td><td>SD Negeri 2 Langon</td></tr>
+          <tr><td class="pr-4 py-0.5 font-semibold">Acara</td><td class="pr-2">:</td><td id="pr-acara">-</td></tr>
+        </table>
+
+        <p class="mb-3 text-justify">Mengingat pentingnya acara tersebut, kami mengharap Bapak/Ibu/Saudara berkenan hadir tepat pada waktunya.</p>
+        <p class="mb-8 text-justify">Demikian undangan ini kami sampaikan. Atas perhatian dan kehadiran Bapak/Ibu/Saudara, kami ucapkan terima kasih.</p>
+
+        <!-- Tanda Tangan -->
+        <div class="flex justify-end mt-8">
+          <div class="w-60 text-left">
+            <p class="font-semibold" id="pr-ttd">Kepala SD Negeri 2 Langon</p>
+            <div class="h-16"></div>
+            <p class="font-bold underline">[Nama Kepala Sekolah]</p>
+            <p class="text-xs">NIP. [NIP Kepala Sekolah]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ======================= KONSTANTA & DATA AWAL =======================
+    const STORAGE_KEY = 'log_persuratan_2027_sdn2langon_v1';
+    const BULAN_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    const DEFAULT_KODE = [
+      { kode: '421', kelompok: 'Pendidikan', uraian: 'Sekolah' },
+      { kode: '421.2', kelompok: 'Kesiswaan', uraian: 'Sekolah Dasar' },
+      { kode: '422', kelompok: 'Administrasi', uraian: 'Administrasi Sekolah' },
+      { kode: '422.1', kelompok: 'Administrasi', uraian: 'Persyaratan Masuk/Pendaftaran/Ujian' },
+      { kode: '422.2', kelompok: 'Administrasi', uraian: 'Tahun Pelajaran' },
+      { kode: '422.3', kelompok: 'Administrasi', uraian: 'Hari Libur' },
+      { kode: '426', kelompok: 'Olahraga & Budaya', uraian: 'Keolahragaan' },
+      { kode: '427', kelompok: 'Olahraga & Budaya', uraian: 'Kepramukaan' },
+      { kode: '450', kelompok: 'Keagamaan', uraian: 'Agama' },
+      { kode: '800', kelompok: 'Kepegawaian', uraian: 'Kepegawaian' },
+      { kode: '005', kelompok: 'Umum', uraian: 'Undangan' },
+      { kode: '045', kelompok: 'Umum & Arsip', uraian: 'Kearsipan' },
+      { kode: '900', kelompok: 'Keuangan', uraian: 'Keuangan' }
+    ];
+
+    const DEFAULT_STATE = {
+      kodeSurat: DEFAULT_KODE,
+      suratMasuk: [
+        {
+          id: 'sm-demo-1',
+          tglTerima: '2027-01-05',
+          asal: 'Dinas Pendidikan, Pemuda, dan Olahraga Kab. Jepara',
+          noAsli: '005/014/Disdikpora/2027',
+          tglAsli: '2027-01-04',
+          kode: '005',
+          perihal: 'Undangan Sosialisasi Kalender Pendidikan 2027',
+          disposisi: 'Dihadiri Kepala Sekolah',
+          status: 'Belum Diproses',
+          link: ''
+        }
+      ],
+      suratKeluar: [
+        {
+          id: 'sk-demo-1',
+          tgl: '2027-01-06',
+          tujuan: 'Orang Tua / Wali Murid Kelas I - VI',
+          perihal: 'Undangan Rapat Koordinasi Awal Tahun 2027',
+          kode: '005',
+          ttd: 'Kepala SD Negeri 2 Langon',
+          status: 'Draft',
+          link: ''
+        }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        if (!parsed.kodeSurat || !parsed.suratMasuk || !parsed.suratKeluar) {
+          return structuredClone(DEFAULT_STATE);
+        }
+        return parsed;
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // ======================= HELPER =======================
+    function formatTanggalIndonesia(dateStr) {
+      if (!dateStr) return '-';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      const year = parseInt(parts[0], 10);
+      const monthIdx = parseInt(parts[1], 10) - 1;
+      const day = parseInt(parts[2], 10);
+      if (isNaN(year) || isNaN(monthIdx) || isNaN(day) || !BULAN_ID[monthIdx]) return dateStr;
+      return `${day} ${BULAN_ID[monthIdx]} ${year}`;
+    }
+
+    function pad3(num) {
+      return String(num).padStart(3, '0');
+    }
+
+    function getUraianKode(kode) {
+      const found = state.kodeSurat.find(k => String(k.kode) === String(kode));
+      return found ? found.uraian : '-';
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const color = type === 'error'
+        ? 'bg-rose-600 text-white'
+        : type === 'info'
+          ? 'bg-brand-800 text-white'
+          : 'bg-emerald-600 text-white';
+      const el = document.createElement('div');
+      el.className = `${color} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 pointer-events-auto`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function statusBadgeClass(status) {
+      if (status === 'Selesai' || status === 'Terkirim' || status === 'Arsip') {
+        return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+      }
+      if (status === 'Proses' || status === 'Draft') {
+        return 'bg-amber-100 text-amber-800 border-amber-200';
+      }
+      return 'bg-rose-100 text-rose-800 border-rose-200';
+    }
+
+    // Hitung nomor agenda Surat Masuk otomatis (`SM-001/2027`, dst.)
+    function computeSuratMasukWithNumbers() {
+      return state.suratMasuk.map((item, idx) => ({
+        ...item,
+        noUrut: idx + 1,
+        noAgenda: `SM-${pad3(idx + 1)}/2027`,
+        uraianKode: getUraianKode(item.kode),
+        tglIndo: formatTanggalIndonesia(item.tglTerima)
+      }));
+    }
+
+    // Hitung nomor surat keluar otomatis berurutan per kode (`005/001/2027`, dst.)
+    function computeSuratKeluarWithNumbers() {
+      const counter = {};
+      return state.suratKeluar.map((item, idx) => {
+        const k = String(item.kode);
+        counter[k] = (counter[k] || 0) + 1;
+        return {
+          ...item,
+          noUrut: idx + 1,
+          noSurat: `${k}/${pad3(counter[k])}/2027`,
+          uraianKode: getUraianKode(k),
+          tglIndo: formatTanggalIndonesia(item.tgl)
+        };
+      });
+    }
+
+    // ======================= NAVIGASI TAB =======================
+    const TITLES = {
+      dashboard: 'Dashboard Persuratan',
+      masuk: 'Buku Agenda Surat Masuk',
+      keluar: 'Buku Agenda Surat Keluar',
+      kode: 'Master Kode Klasifikasi Surat'
+    };
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      document.getElementById('page-title').textContent = TITLES[tabName] || 'Dashboard';
+
+      // Desktop sidebar active state
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition bg-white/15 text-white';
+        } else {
+          btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition text-indigo-200 hover:bg-white/10 hover:text-white';
+        }
+      });
+
+      // Mobile bottom nav active state
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = 'nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-brand-700 font-semibold text-[11px] bg-brand-50';
+        } else {
+          btn.className = 'nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-500 font-medium text-[11px]';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // ======================= RENDER FUNCTIONS =======================
+    function renderDropdownKode() {
+      const options = state.kodeSurat
+        .map(k => `<option value="${k.kode}">${k.kode} - ${k.uraian}</option>`)
+        .join('');
+      document.getElementById('sm-kode').innerHTML = options;
+      document.getElementById('sk-kode').innerHTML = options;
+    }
+
+    function renderDashboard() {
+      const smList = state.suratMasuk;
+      const skList = state.suratKeluar;
+
+      const smTotal = smList.length;
+      const smSelesai = smList.filter(i => i.status === 'Selesai').length;
+      const smBelum = smTotal - smSelesai;
+      const skTotal = skList.length;
+      const skDraft = skList.filter(i => i.status === 'Draft').length;
+
+      document.getElementById('stat-sm-total').textContent = smTotal;
+      document.getElementById('stat-sm-belum').textContent = smBelum;
+      document.getElementById('stat-sm-selesai').textContent = smSelesai;
+      document.getElementById('stat-sk-total').textContent = skTotal;
+      document.getElementById('stat-sk-draft').textContent = skDraft;
+
+      // Rekap per Kode
+      let totMasuk = 0;
+      let totKeluar = 0;
+      const kodeRows = state.kodeSurat.map(k => {
+        const cMasuk = smList.filter(i => String(i.kode) === String(k.kode)).length;
+        const cKeluar = skList.filter(i => String(i.kode) === String(k.kode)).length;
+        totMasuk += cMasuk;
+        totKeluar += cKeluar;
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-2.5 font-mono font-semibold text-brand-800">${k.kode}</td>
+            <td class="px-4 py-2.5 text-slate-700">${k.uraian}</td>
+            <td class="px-3 py-2.5 text-center">${cMasuk}</td>
+            <td class="px-3 py-2.5 text-center">${cKeluar}</td>
+            <td class="px-4 py-2.5 text-center font-semibold">${cMasuk + cKeluar}</td>
+          </tr>
+        `;
+      }).join('');
+      document.getElementById('rekap-kode-body').innerHTML = kodeRows;
+      document.getElementById('rekap-kode-foot').innerHTML = `
+        <tr>
+          <td colspan="2" class="px-4 py-3">TOTAL</td>
+          <td class="px-3 py-3 text-center">${totMasuk}</td>
+          <td class="px-3 py-3 text-center">${totKeluar}</td>
+          <td class="px-4 py-3 text-center">${totMasuk + totKeluar}</td>
+        </tr>
+      `;
+
+      // Rekap per Bulan (2027)
+      const counts = BULAN_ID.map((_, idx) => {
+        const m = String(idx + 1).padStart(2, '0');
+        const prefix = `2027-${m}`;
+        return {
+          masuk: smList.filter(i => (i.tglTerima || '').startsWith(prefix)).length,
+          keluar: skList.filter(i => (i.tgl || '').startsWith(prefix)).length
+        };
+      });
+      const maxVal = Math.max(1, ...counts.map(c => Math.max(c.masuk, c.keluar)));
+
+      document.getElementById('rekap-bulan-chart').innerHTML = BULAN_ID.map((nama, idx) => {
+        const c = counts[idx];
+        const wMasuk = Math.round((c.masuk / maxVal) * 100);
+        const wKeluar = Math.round((c.keluar / maxVal) * 100);
+        return `
+          <div class="grid grid-cols-12 items-center gap-2 text-xs">
+            <div class="col-span-3 font-medium text-slate-600 truncate">${nama}</div>
+            <div class="col-span-7 space-y-1">
+              <div class="flex items-center gap-1.5">
+                <div class="h-2 rounded-full bg-brand-700 transition-all" style="width:${wMasuk}%"></div>
+                <span class="text-[10px] text-slate-500">${c.masuk > 0 ? c.masuk + ' SM' : ''}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <div class="h-2 rounded-full bg-emerald-500 transition-all" style="width:${wKeluar}%"></div>
+                <span class="text-[10px] text-slate-500">${c.keluar > 0 ? c.keluar + ' SK' : ''}</span>
+              </div>
+            </div>
+            <div class="col-span-2 text-right font-semibold text-slate-700">${c.masuk + c.keluar}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSuratMasuk() {
+      const query = (document.getElementById('search-masuk').value || '').toLowerCase();
+      const filterStatus = document.getElementById('filter-masuk-status').value;
+      const list = computeSuratMasukWithNumbers().reverse().filter(item => {
+        const matchQ = !query ||
+          item.asal.toLowerCase().includes(query) ||
+          item.perihal.toLowerCase().includes(query) ||
+          item.noAgenda.toLowerCase().includes(query) ||
+          (item.noAsli || '').toLowerCase().includes(query);
+        const matchS = !filterStatus || item.status === filterStatus;
+        return matchQ && matchS;
+      });
+
+      const container = document.getElementById('list-masuk');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-sm text-slate-500">Belum ada data Surat Masuk yang sesuai.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div class="p-4 sm:p-5 hover:bg-slate-50/70 transition flex flex-col gap-3">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-brand-50 text-brand-800 font-mono text-xs font-bold">${item.noAgenda}</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-mono text-[11px] font-semibold">${item.kode} • ${item.uraianKode}</span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-1.5">${item.perihal}</h4>
+              <p class="text-xs text-slate-600 mt-0.5">Dari: <strong>${item.asal}</strong> ${item.noAsli ? `• No. Asli: <span class="font-mono">${item.noAsli}</span>` : ''}</p>
+              <p class="text-[11px] text-slate-500 mt-1">Diterima: ${item.tglIndo} ${item.disposisi ? `• Disposisi: ${item.disposisi}` : ''}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${statusBadgeClass(item.status)}">${item.status}</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <div class="flex items-center gap-2">
+              <select onchange="updateStatusMasuk('${item.id}', this.value)" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs bg-white outline-none">
+                <option value="Belum Diproses" ${item.status === 'Belum Diproses' ? 'selected' : ''}>Belum Diproses</option>
+                <option value="Proses" ${item.status === 'Proses' ? 'selected' : ''}>Proses</option>
+                <option value="Selesai" ${item.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+              </select>
+              ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-700 hover:underline">Buka Arsip Drive ↗</a>` : ''}
+            </div>
+            <button onclick="deleteSuratMasuk('${item.id}')" class="text-xs font-medium text-rose-600 hover:text-rose-800 px-2 py-1 rounded-lg hover:bg-rose-50 transition">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderSuratKeluar() {
+      const query = (document.getElementById('search-keluar').value || '').toLowerCase();
+      const filterStatus = document.getElementById('filter-keluar-status').value;
+      const list = computeSuratKeluarWithNumbers().reverse().filter(item => {
+        const matchQ = !query ||
+          item.tujuan.toLowerCase().includes(query) ||
+          item.perihal.toLowerCase().includes(query) ||
+          item.noSurat.toLowerCase().includes(query);
+        const matchS = !filterStatus || item.status === filterStatus;
+        return matchQ && matchS;
+      });
+
+      const container = document.getElementById('list-keluar');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-sm text-slate-500">Belum ada data Surat Keluar yang sesuai.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div class="p-4 sm:p-5 hover:bg-slate-50/70 transition flex flex-col gap-3">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-brand-50 text-brand-800 font-mono text-xs font-bold">${item.noSurat}</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-mono text-[11px] font-semibold">${item.kode} • ${item.uraianKode}</span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-1.5">${item.perihal}</h4>
+              <p class="text-xs text-slate-600 mt-0.5">Tujuan: <strong>${item.tujuan}</strong> • TTD: ${item.ttd || '-'}</p>
+              <p class="text-[11px] text-slate-500 mt-1">Tanggal: ${item.tglIndo}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${statusBadgeClass(item.status)}">${item.status}</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <select onchange="updateStatusKeluar('${item.id}', this.value)" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs bg-white outline-none">
+                <option value="Draft" ${item.status === 'Draft' ? 'selected' : ''}>Draft</option>
+                <option value="Terkirim" ${item.status === 'Terkirim' ? 'selected' : ''}>Terkirim</option>
+                <option value="Arsip" ${item.status === 'Arsip' ? 'selected' : ''}>Arsip</option>
+              </select>
+              ${String(item.kode) === '005' ? `
+                <button onclick="openPrintUndangan('${item.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition">
+                  Cetak Undangan
+                </button>` : ''}
+              ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-brand-700 hover:underline">Buka Arsip Drive ↗</a>` : ''}
+            </div>
+            <button onclick="deleteSuratKeluar('${item.id}')" class="text-xs font-medium text-rose-600 hover:text-rose-800 px-2 py-1 rounded-lg hover:bg-rose-50 transition">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderKodeSurat() {
+      document.getElementById('table-kode-body').innerHTML = state.kodeSurat.map(k => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-3 font-mono font-bold text-brand-800">${k.kode}</td>
+          <td class="px-4 py-3 text-slate-600">${k.kelompok}</td>
+          <td class="px-4 py-3 text-slate-800 font-medium">${k.uraian}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderDropdownKode();
+      renderDashboard();
+      renderSuratMasuk();
+      renderSuratKeluar();
+      renderKodeSurat();
+    }
+
+    // ======================= ACTIONS =======================
+    document.getElementById('form-masuk').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.suratMasuk.push({
+        id: 'sm-' + Date.now(),
+        tglTerima: document.getElementById('sm-tgl-terima').value,
+        asal: document.getElementById('sm-asal').value.trim(),
+        noAsli: document.getElementById('sm-no-asli').value.trim(),
+        tglAsli: document.getElementById('sm-tgl-asli').value,
+        kode: String(document.getElementById('sm-kode').value),
+        perihal: document.getElementById('sm-perihal').value.trim(),
+        disposisi: document.getElementById('sm-disposisi').value.trim(),
+        status: document.getElementById('sm-status').value,
+        link: document.getElementById('sm-link').value.trim()
+      });
+      saveState();
+      e.target.reset();
+      document.getElementById('sm-tgl-terima').value = '2027-01-07';
+      renderAll();
+      showToast('Surat Masuk berhasil dicatat dengan nomor agenda otomatis!');
+    });
+
+    document.getElementById('form-keluar').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.suratKeluar.push({
+        id: 'sk-' + Date.now(),
+        tgl: document.getElementById('sk-tgl').value,
+        tujuan: document.getElementById('sk-tujuan').value.trim(),
+        perihal: document.getElementById('sk-perihal').value.trim(),
+        kode: String(document.getElementById('sk-kode').value),
+        ttd: document.getElementById('sk-ttd').value.trim() || 'Kepala SD Negeri 2 Langon',
+        status: document.getElementById('sk-status').value,
+        link: document.getElementById('sk-link').value.trim()
+      });
+      saveState();
+      e.target.reset();
+      document.getElementById('sk-tgl').value = '2027-01-07';
+      document.getElementById('sk-ttd').value = 'Kepala SD Negeri 2 Langon';
+      renderAll();
+      showToast('Surat Keluar berhasil dicatat dengan nomor surat otomatis!');
+    });
+
+    document.getElementById('form-kode').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const kode = String(document.getElementById('kode-input').value.trim());
+      const kelompok = document.getElementById('kode-kelompok').value.trim();
+      const uraian = document.getElementById('kode-uraian').value.trim();
+      if (state.kodeSurat.some(k => String(k.kode) === kode)) {
+        showToast(`Kode "${kode}" sudah ada di master data.`, 'error');
+        return;
+      }
+      state.kodeSurat.push({ kode, kelompok, uraian });
+      saveState();
+      e.target.reset();
+      renderAll();
+      showToast(`Kode "${kode}" berhasil ditambahkan!`);
+    });
+
+    function updateStatusMasuk(id, newStatus) {
+      const item = state.suratMasuk.find(i => i.id === id);
+      if (item) {
+        item.status = newStatus;
+        saveState();
+        renderAll();
+        showToast('Status Surat Masuk diperbarui.', 'info');
+      }
+    }
+
+    function updateStatusKeluar(id, newStatus) {
+      const item = state.suratKeluar.find(i => i.id === id);
+      if (item) {
+        item.status = newStatus;
+        saveState();
+        renderAll();
+        showToast('Status Surat Keluar diperbarui.', 'info');
+      }
+    }
+
+    function deleteSuratMasuk(id) {
+      state.suratMasuk = state.suratMasuk.filter(i => i.id !== id);
+      saveState();
+      renderAll();
+      showToast('Data Surat Masuk dihapus.', 'info');
+    }
+
+    function deleteSuratKeluar(id) {
+      state.suratKeluar = state.suratKeluar.filter(i => i.id !== id);
+      saveState();
+      renderAll();
+      showToast('Data Surat Keluar dihapus.', 'info');
+    }
+
+    document.getElementById('search-masuk').addEventListener('input', renderSuratMasuk);
+    document.getElementById('filter-masuk-status').addEventListener('change', renderSuratMasuk);
+    document.getElementById('search-keluar').addEventListener('input', renderSuratKeluar);
+    document.getElementById('filter-keluar-status').addEventListener('change', renderSuratKeluar);
+
+    // ======================= MODAL CETAK & RESET =======================
+    function openPrintUndangan(id) {
+      const item = computeSuratKeluarWithNumbers().find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('pr-nomor').textContent = item.noSurat;
+      document.getElementById('pr-hal').textContent = item.perihal;
+      document.getElementById('pr-tanggal').textContent = item.tglIndo;
+      document.getElementById('pr-tujuan').textContent = item.tujuan;
+      document.getElementById('pr-kegiatan').textContent = item.perihal;
+      document.getElementById('pr-acara').textContent = item.perihal;
+      document.getElementById('pr-ttd').textContent = item.ttd || 'Kepala SD Negeri 2 Langon';
+      document.getElementById('print-modal').classList.remove('hidden');
+    }
+
+    function closePrintModal() {
+      document.getElementById('print-modal').classList.add('hidden');
+    }
+
+    function confirmResetModal(show) {
+      document.getElementById('reset-modal').classList.toggle('hidden', !show);
+    }
+
+    function resetData() {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      confirmResetModal(false);
+      renderAll();
+      showToast('Data dikembalikan ke contoh awal.', 'info');
+    }
+
+    // ======================= EKSPOR CSV =======================
+    function escapeCSV(val) {
+      const s = String(val ?? '');
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    function exportAllCSV() {
+      const sm = computeSuratMasukWithNumbers();
+      const sk = computeSuratKeluarWithNumbers();
+      const lines = [
+        ['TIPE', 'NO URUT', 'NO AGENDA/SURAT', 'TANGGAL', 'TANGGAL INDONESIA', 'ASAL/TUJUAN', 'NO SURAT ASLI', 'KODE', 'URAIAN KODE', 'PERIHAL', 'DISPOSISI/TTD', 'STATUS', 'LINK ARSIP'].map(escapeCSV).join(',')
+      ];
+      sm.forEach(i => {
+        lines.push(['Surat Masuk', i.noUrut, i.noAgenda, i.tglTerima, i.tglIndo, i.asal, `'${i.noAsli || ''}`, `'${i.kode}`, i.uraianKode, i.perihal, i.disposisi, i.status, i.link].map(escapeCSV).join(','));
+      });
+      sk.forEach(i => {
+        lines.push(['Surat Keluar', i.noUrut, i.noSurat, i.tgl, i.tglIndo, i.tujuan, '', `'${i.kode}`, i.uraianKode, i.perihal, i.ttd, i.status, i.link].map(escapeCSV).join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Log_Persuratan_2027_SDN2Langon.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('File CSV berhasil diunduh untuk cadangan ke Google Sheets!');
+    }
+
+    // ======================= INISIALISASI =======================
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('sm-tgl-terima').value = '2027-01-07';
+      document.getElementById('sk-tgl').value = '2027-01-07';
+      renderAll();
+    });
+  </script>
+</body>
+</html>
